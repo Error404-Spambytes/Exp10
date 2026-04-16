@@ -1,0 +1,14 @@
+groups:
+  - name: alert_rules
+    rules:
+      - alert: HighCPUUsage
+        expr: rate(node_cpu_seconds_total{mode!="idle"}[1m]) > 0.5
+        for: 10s
+
+      - alert: ApplicationDown
+        expr: up{job="app"} == 0
+        for: 5s
+
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[1m]) > 0.5
+        for: 5s
